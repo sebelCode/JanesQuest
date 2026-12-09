@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://d3wg4larrni7m"]
+
+[node name="Stage" type="CanvasGroup" unique_id=1236913319]
+editor_description = "Scene running the main game."
