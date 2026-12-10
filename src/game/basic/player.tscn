@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://brhd1pqlikle6"]
+
+[ext_resource type="Script" uid="uid://ckffmy2kgux1o" path="res://src/game/basic/Player.cs" id="1_7xrax"]
+[ext_resource type="Texture2D" uid="uid://3g2cx8uqf5nu" path="res://icon.svg" id="1_ufqan"]
+[ext_resource type="PackedScene" uid="uid://20ymlpmt1eq" path="res://src/utils/state_machine.tscn" id="3_7xrax"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vimay"]
+radius = 20.0
+height = 70.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1478928154]
+collision_layer = 4
+script = ExtResource("1_7xrax")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1430486369]
+position = Vector2(0, -36)
+scale = Vector2(0.315, 0.56)
+texture = ExtResource("1_ufqan")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=513384891]
+position = Vector2(0, -35)
+shape = SubResource("CapsuleShape2D_vimay")
+
+[node name="StateMachine" parent="." unique_id=401517629 instance=ExtResource("3_7xrax")]
