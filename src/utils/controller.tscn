@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://m8ukmhileaqq"]
 
-[ext_resource type="Script" uid="uid://bpat2nvbmdc15" path="res://src/utils/Controller.cs" id="1_txnbk"]
+[ext_resource type="Script" uid="uid://bpat2nvbmdc15" path="res://src/scripts/nodes/utils/Controller.cs" id="1_txnbk"]
 
 [node name="Controller" type="Node" unique_id=1552469742]
 script = ExtResource("1_txnbk")

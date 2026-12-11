@@ -22,6 +22,16 @@ texture = ExtResource("1_ufqan")
 position = Vector2(0, -35)
 shape = SubResource("CapsuleShape2D_vimay")
 
-[node name="StateMachine" parent="." unique_id=401517629 instance=ExtResource("3_7xrax")]
+[node name="StateMachine" parent="." unique_id=401517629 node_paths=PackedStringArray("States") instance=ExtResource("3_7xrax")]
+States = {
+"default": NodePath("State"),
+"left": NodePath("StateLeft")
+}
+_initialState = "left"
 
-[node name="State" parent="StateMachine" unique_id=1594625458 instance=ExtResource("4_ekn2o")]
+[node name="State" parent="StateMachine" unique_id=1594625458 node_paths=PackedStringArray("plr") instance=ExtResource("4_ekn2o")]
+plr = NodePath("../..")
+right = true
+
+[node name="StateLeft" parent="StateMachine" unique_id=1079153642 node_paths=PackedStringArray("plr") instance=ExtResource("4_ekn2o")]
+plr = NodePath("../..")

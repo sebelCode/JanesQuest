@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Threading.Tasks;
 
 public partial class Player : CharacterBody2D
 {
@@ -10,8 +11,14 @@ public partial class Player : CharacterBody2D
 	public override void _Ready()
 	{
 		StateMachine = GetNode<StateMachine>("StateMachine");
+		
+		GetTree().CreateTimer(1.0).Timeout += Timeout;
 
-		StateMachine.ChangeState("Physics");
+		
 	}
 
+	public void Timeout()
+	{
+		StateMachine.ChangeState("default");
+	}
 }
