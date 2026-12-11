@@ -10,6 +10,8 @@ public partial class Player : CharacterBody2D
 	public override void _Ready()
 	{
 		StateMachine = GetNode<StateMachine>("StateMachine");
+
+		StateMachine.ChangeState("Physics");
 	}
 
 }
