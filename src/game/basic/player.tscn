@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://brhd1pqlikle6"]
 
-[ext_resource type="Script" uid="uid://ckffmy2kgux1o" path="res://src/scripts/nodes/Player.cs" id="1_7xrax"]
+[ext_resource type="Script" uid="uid://ckffmy2kgux1o" path="res://src/scripts/nodes/game/Player.cs" id="1_7xrax"]
 [ext_resource type="Texture2D" uid="uid://3g2cx8uqf5nu" path="res://icon.svg" id="1_ufqan"]
 [ext_resource type="PackedScene" uid="uid://20ymlpmt1eq" path="res://src/utils/state_machine.tscn" id="3_7xrax"]
 [ext_resource type="PackedScene" uid="uid://xg8lfpl8beh5" path="res://src/utils/state.tscn" id="4_ekn2o"]
@@ -22,7 +22,6 @@ texture = ExtResource("1_ufqan")
 position = Vector2(0, -35)
 shape = SubResource("CapsuleShape2D_vimay")
 
-[node name="StateMachine" parent="." unique_id=401517629 node_paths=PackedStringArray("States") instance=ExtResource("3_7xrax")]
-States = {}
+[node name="StateMachine" parent="." unique_id=401517629 instance=ExtResource("3_7xrax")]
 
 [node name="State" parent="StateMachine" unique_id=1594625458 instance=ExtResource("4_ekn2o")]

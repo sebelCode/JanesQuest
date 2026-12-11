@@ -1,14 +1,18 @@
 using Godot;
+using Godot.Collections;
 using System;
+using System.Collections.Generic;
 
 // A state in a state machine.
 public partial class State : Node
 {	
+	#nullable enable
 	// Called when the state is entered.
-	public void OnStateEntered(string lastState, ref Godot.Collections.Dictionary flags)
+	public void OnStateEntered(string lastState, Dictionary? flags = null)
 	{
 		
 	}
+	#nullable disable
 
 	// Called every frame on process.
 	public void StateProcess(double delta)
@@ -22,9 +26,11 @@ public partial class State : Node
 		
 	}
 
+	#nullable enable
 	// Called when the state is exited.
-	public void OnStateExited(string nextState, ref Godot.Collections.Dictionary flags)
+	public void OnStateExited(string nextState, Dictionary? flags = null)
 	{
 		
 	}
+	#nullable disable
 }
