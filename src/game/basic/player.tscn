@@ -4,16 +4,24 @@
 [ext_resource type="Texture2D" uid="uid://3g2cx8uqf5nu" path="res://icon.svg" id="1_ufqan"]
 [ext_resource type="PackedScene" uid="uid://20ymlpmt1eq" path="res://src/utils/state_machine.tscn" id="3_7xrax"]
 [ext_resource type="PackedScene" uid="uid://xg8lfpl8beh5" path="res://src/utils/state.tscn" id="4_ekn2o"]
+[ext_resource type="Texture2D" uid="uid://d1f8tl1u742ea" path="res://assets/sprites/game/player/Jane Idle.png" id="5_mt5pu"]
+[ext_resource type="Script" uid="uid://cdo17b2x6cgoo" path="res://src/utils/PlayerStatePhysics.cs" id="6_5xba0"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vimay"]
-radius = 20.0
+radius = 12.0
 height = 70.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1478928154]
 collision_layer = 4
 script = ExtResource("1_7xrax")
 
+[node name="JaneIdle" type="Sprite2D" parent="." unique_id=407135222]
+position = Vector2(8.4703295e-22, -44)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("5_mt5pu")
+
 [node name="Icon" type="Sprite2D" parent="." unique_id=1430486369]
+visible = false
 position = Vector2(0, -36)
 scale = Vector2(0.315, 0.56)
 texture = ExtResource("1_ufqan")
@@ -24,14 +32,35 @@ shape = SubResource("CapsuleShape2D_vimay")
 
 [node name="StateMachine" parent="." unique_id=401517629 node_paths=PackedStringArray("States") instance=ExtResource("3_7xrax")]
 States = {
-"default": NodePath("State"),
-"left": NodePath("StateLeft")
+"Physics": NodePath("Physics")
 }
-_initialState = "left"
+_initialState = "Physics"
 
-[node name="State" parent="StateMachine" unique_id=1594625458 node_paths=PackedStringArray("plr") instance=ExtResource("4_ekn2o")]
-plr = NodePath("../..")
-right = true
+[node name="Physics" parent="StateMachine" unique_id=1594625458 node_paths=PackedStringArray("_player", "_jumpTimer", "_jumpBuffer", "_coyoteTimer") instance=ExtResource("4_ekn2o")]
+script = ExtResource("6_5xba0")
+_player = NodePath("../..")
+_jumpTimer = NodePath("JumpTimer")
+_jumpBuffer = NodePath("JumpBuffer")
+_coyoteTimer = NodePath("CoyoteTimer")
 
-[node name="StateLeft" parent="StateMachine" unique_id=1079153642 node_paths=PackedStringArray("plr") instance=ExtResource("4_ekn2o")]
-plr = NodePath("../..")
+[node name="JumpTimer" type="Timer" parent="StateMachine/Physics" unique_id=128711779]
+wait_time = 0.3
+one_shot = true
+
+[node name="JumpBuffer" type="Timer" parent="StateMachine/Physics" unique_id=440127487]
+wait_time = 0.15
+one_shot = true
+
+[node name="CoyoteTimer" type="Timer" parent="StateMachine/Physics" unique_id=47802043]
+wait_time = 0.1
+one_shot = true
+
+[node name="WallRayR" type="RayCast2D" parent="." unique_id=1097672737]
+position = Vector2(0, -35)
+target_position = Vector2(14, 0)
+collision_mask = 8
+
+[node name="WallRayL" type="RayCast2D" parent="." unique_id=1826438842]
+position = Vector2(0, -35)
+target_position = Vector2(-14, 0)
+collision_mask = 8

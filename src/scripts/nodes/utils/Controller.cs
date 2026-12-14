@@ -1,15 +1,32 @@
 using Godot;
 using System;
 
+[GlobalClass]
 public partial class Controller : Node
 {
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
+
+	public bool IsActionPressed(string action)
 	{
+		return Input.IsActionPressed(action);
 	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
+	public bool IsActionJustPressed(string action)
 	{
+		return Input.IsActionJustPressed(action);
+	}
+
+	public bool IsActionJustReleased(string action)
+	{
+		return Input.IsActionJustReleased(action);
+	}
+
+	public float GetActionStrength(string action)
+	{
+		return Input.GetActionStrength(action);
+	}
+
+	public float GetAxis(string negativeAction, string positiveAction)
+	{
+		return -Input.GetActionStrength(negativeAction) + Input.GetActionStrength(positiveAction);
 	}
 }

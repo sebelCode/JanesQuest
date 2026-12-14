@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 
 // A node that switches between multiple states. Used to separate complex logic and lots of it.
+[GlobalClass]
 public partial class StateMachine : Node
 {	
 
@@ -22,7 +23,7 @@ public partial class StateMachine : Node
 	
 	#nullable enable
 	// Changes the state. The parameter nextState must match one of the keys provided in the dictionary States.
-	public void ChangeState(string nextState, Dictionary? flags = null)
+	public void ChangeState(string nextState, Variant? flags = null)
 	{	
 
 		State oldStateNode; 
@@ -42,7 +43,7 @@ public partial class StateMachine : Node
 	// Change to the initial state.
 	public override void _Ready()
 	{
-		ChangeState(_initialState, new Dictionary());
+		ChangeState(_initialState);
 	}
 
 	// If it exists, call the StateProcess method of the current state
