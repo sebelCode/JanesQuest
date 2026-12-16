@@ -1,0 +1,43 @@
+using Godot;
+using System;
+
+// State for player skating.
+// It is assumed that the StateMachine set for this node and the player's node are the same.
+public partial class PlayerStateSkating : State
+{
+	private const float _skateSpeed = 600.0f;
+
+	[Export]
+	private Player _player;
+
+	private int _currentDirection = 0;
+
+	public override void OnStateEntered(string lastState, Variant? flags = null)
+	{
+		_currentDirection = (int)flags.Value;
+		GD.Print("Started skating");
+	}
+
+	public override void StatePhysicsProcess(double delta)
+	{	
+		Vector2 velocity = _player.Velocity;
+
+		int direction = Mathf.Sign(_player.Controller.GetAxis("left", "right"));
+		float targetSpeed = _currentDirection * _skateSpeed;
+		if (direction != _currentDirection && direction != 0)
+		{
+			targetSpeed = 0.0f;
+		}
+
+		velocity.X = Mathf.MoveToward(velocity.X, targetSpeed, Player.Acceleration * (float)delta / 2.0f);
+		velocity = _player.ApplyGeneralVerticalPhysics(velocity, delta, true);
+
+		_player.Velocity = velocity;
+		_player.MoveAndSlide();
+
+		if (_player.IsOnWall() || Mathf.IsZeroApprox(_player.Velocity.X))
+		{
+			StateMachine.ChangeState("Physics");
+		}
+	}
+}

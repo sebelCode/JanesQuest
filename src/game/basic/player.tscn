@@ -5,7 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://20ymlpmt1eq" path="res://src/utils/state_machine.tscn" id="3_7xrax"]
 [ext_resource type="PackedScene" uid="uid://xg8lfpl8beh5" path="res://src/utils/state.tscn" id="4_ekn2o"]
 [ext_resource type="Texture2D" uid="uid://d1f8tl1u742ea" path="res://assets/sprites/game/player/Jane Idle.png" id="5_mt5pu"]
-[ext_resource type="Script" uid="uid://cdo17b2x6cgoo" path="res://src/utils/PlayerStatePhysics.cs" id="6_5xba0"]
+[ext_resource type="Script" uid="uid://cdo17b2x6cgoo" path="res://src/scripts/nodes/game/PlayerStatePhysics.cs" id="6_5xba0"]
+[ext_resource type="Script" uid="uid://30jueox08u7d" path="res://src/scripts/nodes/game/PlayerStateDiving.cs" id="7_7tx82"]
+[ext_resource type="Script" uid="uid://dgeefmy45yta3" path="res://src/scripts/nodes/game/PlayerStateSkating.cs" id="8_pra4n"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vimay"]
 radius = 12.0
@@ -14,6 +16,41 @@ height = 70.0
 [node name="Player" type="CharacterBody2D" unique_id=1478928154]
 collision_layer = 4
 script = ExtResource("1_7xrax")
+
+[node name="JumpTimer" type="Timer" parent="." unique_id=128711779]
+wait_time = 0.3
+one_shot = true
+
+[node name="JumpBuffer" type="Timer" parent="." unique_id=440127487]
+wait_time = 0.15
+one_shot = true
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=47802043]
+wait_time = 0.1
+one_shot = true
+
+[node name="StateMachine" parent="." unique_id=401517629 node_paths=PackedStringArray("States") instance=ExtResource("3_7xrax")]
+States = {
+"Diving": NodePath("Diving"),
+"Physics": NodePath("Physics"),
+"Skating": NodePath("Skating")
+}
+_initialState = "Physics"
+
+[node name="Physics" parent="StateMachine" unique_id=1594625458 node_paths=PackedStringArray("_player", "StateMachine") instance=ExtResource("4_ekn2o")]
+script = ExtResource("6_5xba0")
+_player = NodePath("../..")
+StateMachine = NodePath("..")
+
+[node name="Diving" parent="StateMachine" unique_id=539783123 node_paths=PackedStringArray("_player", "StateMachine") instance=ExtResource("4_ekn2o")]
+script = ExtResource("7_7tx82")
+_player = NodePath("../..")
+StateMachine = NodePath("..")
+
+[node name="Skating" parent="StateMachine" unique_id=421922512 node_paths=PackedStringArray("_player", "StateMachine") instance=ExtResource("4_ekn2o")]
+script = ExtResource("8_pra4n")
+_player = NodePath("../..")
+StateMachine = NodePath("..")
 
 [node name="JaneIdle" type="Sprite2D" parent="." unique_id=407135222]
 position = Vector2(8.4703295e-22, -44)
@@ -30,37 +67,15 @@ texture = ExtResource("1_ufqan")
 position = Vector2(0, -35)
 shape = SubResource("CapsuleShape2D_vimay")
 
-[node name="StateMachine" parent="." unique_id=401517629 node_paths=PackedStringArray("States") instance=ExtResource("3_7xrax")]
-States = {
-"Physics": NodePath("Physics")
-}
-_initialState = "Physics"
-
-[node name="Physics" parent="StateMachine" unique_id=1594625458 node_paths=PackedStringArray("_player", "_jumpTimer", "_jumpBuffer", "_coyoteTimer") instance=ExtResource("4_ekn2o")]
-script = ExtResource("6_5xba0")
-_player = NodePath("../..")
-_jumpTimer = NodePath("JumpTimer")
-_jumpBuffer = NodePath("JumpBuffer")
-_coyoteTimer = NodePath("CoyoteTimer")
-
-[node name="JumpTimer" type="Timer" parent="StateMachine/Physics" unique_id=128711779]
-wait_time = 0.3
-one_shot = true
-
-[node name="JumpBuffer" type="Timer" parent="StateMachine/Physics" unique_id=440127487]
-wait_time = 0.15
-one_shot = true
-
-[node name="CoyoteTimer" type="Timer" parent="StateMachine/Physics" unique_id=47802043]
-wait_time = 0.1
-one_shot = true
-
 [node name="WallRayR" type="RayCast2D" parent="." unique_id=1097672737]
 position = Vector2(0, -35)
-target_position = Vector2(14, 0)
+target_position = Vector2(16, 0)
 collision_mask = 8
 
 [node name="WallRayL" type="RayCast2D" parent="." unique_id=1826438842]
 position = Vector2(0, -35)
-target_position = Vector2(-14, 0)
+target_position = Vector2(-16, 0)
 collision_mask = 8
+
+[node name="GroundRay" type="RayCast2D" parent="." unique_id=2058126138]
+target_position = Vector2(0, 12)

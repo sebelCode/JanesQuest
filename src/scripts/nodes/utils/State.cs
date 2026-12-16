@@ -9,11 +9,14 @@ using System.Threading.Tasks.Dataflow;
 public partial class State : Node
 {	
 
+	[Export]
+	public StateMachine StateMachine;
+
 	#nullable enable
 	// Called when the state is entered.
 	public virtual void OnStateEntered(string lastState, Variant? flags = null)
 	{
-		GD.Print("State entered!", flags);
+		//GD.Print("State entered!", flags);
 	}
 	#nullable disable
 
@@ -33,7 +36,7 @@ public partial class State : Node
 	// Called when the state is exited.
 	public virtual void OnStateExited(string nextState, Variant? flags = null)
 	{
-		GD.Print("State exited!", flags);
+		//GD.Print("State exited!", flags);
 	}
 	#nullable disable
 }
